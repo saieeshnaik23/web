@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Programming Lab Programs</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f5f9;color:#1f2937}
+header{background:#173b70;color:#fff;text-align:center;padding:28px 16px}
+header h1{margin:0 0 8px;font-size:28px}
+header p{margin:0;color:#dbeafe}
+main{max-width:1000px;margin:30px auto;padding:0 16px}
+#home,.code-panel{background:#fff;border-radius:12px;padding:24px;box-shadow:0 4px 18px #0000000d}
+#home h2{margin-top:0}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:20px}
+.choice{background:#f8fafc;border:1px solid #d7deea;border-radius:10px;padding:20px;text-align:left;cursor:pointer}
+.choice:hover{border-color:#2563eb;background:#eff6ff}
+.choice b{display:block;color:#173b70;font-size:20px;margin-bottom:7px}
+.choice span{color:#64748b;font-size:14px}
+.code-panel{display:none;margin-top:20px}
+.code-panel.active{display:block}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.panel-head h2{margin:0;color:#173b70}
+.back,.copy{border:0;border-radius:7px;padding:10px 14px;cursor:pointer;font-weight:600}
+.back{background:#e5e7eb;color:#111827}
+.copy{background:#2563eb;color:#fff}
+pre{margin:0;padding:20px;background:#111827;color:#e5e7eb;border-radius:9px;overflow:auto;white-space:pre;tab-size:4;font:13px/1.55 Consolas,Monaco,monospace}
+.note{background:#fff7ed;border-left:4px solid #f59e0b;padding:12px 14px;margin:0 0 16px;border-radius:5px;color:#7c2d12;line-height:1.5}
+footer{text-align:center;color:#64748b;padding:25px;font-size:13px}
+@media(max-width:600px){#home,.code-panel{padding:17px}pre{font-size:12px;padding:14px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Web Programming Lab</h1>
+<p>Select a program to view its complete code</p>
+</header>
+<main>
+<section id="home">
+<h2>Choose Your Program</h2>
+<p>Click any program below. The complete code will be displayed.</p>
+<div class="choices">
+<button class="choice" onclick="showProgram('p6')"><b>Program 6</b><span>Simple Calculator</span></button>
+<button class="choice" onclick="showProgram('p8a')"><b>Program 8A</b><span>PHP Visitor Counter</span></button>
+<button class="choice" onclick="showProgram('p8b')"><b>Program 8B</b><span>PHP Selection Sort</span></button>
+<button class="choice" onclick="showProgram('p9')"><b>Program 9</b><span>jQuery – Append, Animate and Change Colour</span></button>
+</div>
+</section>
+
+<section id="p6" class="code-panel">
+<div class="panel-head"><h2>Program 6 – Simple Calculator</h2><button class="back" onclick="goHome()">← Back to Programs</button></div>
+<pre id="code-p6">&lt;!-- 6. Apply HTML, CSS and JavaScript to design a simple calculator to perform the
+following operations: sum, product, difference, remainder, quotient, power, square-root and square. --&gt;
+
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Simple Calculator&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 1000px;
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            background-color: antiquewhite;
+        }
+
+        .calculator {
+            width: 400px;
+            height: 630px;
+            background-color: #fff;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 1);
+        }
+
+        #display {
+            width: 100%;
+            height: 100px;
+            font-size: 40px;
+            text-align: right;
+            margin-bottom: 10px;
+            border: 5px solid #080808;
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+        .buttons {
+            display: grid;
+            height: 500px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+        }
+
+        button {
+            padding: 10px;
+            font-size: 38px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            cursor: pointer;
+            border: 1px solid black;
+        }
+
+        button:hover { background-color: #d0d0d0; }
+        button:active { background-color: #c0c0c0; }
+        .zero { grid-column: span 3; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="calculator"&gt;
+        &lt;input type="text" id="display" placeholder="0" disabled&gt;
+        &lt;div class="buttons"&gt;
+            &lt;button onclick="clearDisplay()"&gt;C&lt;/button&gt;
+            &lt;button onclick="appendOperator('/')"&gt;/&lt;/button&gt;
+            &lt;button onclick="appendOperator('*')"&gt;*&lt;/button&gt;
+            &lt;button onclick="deleteLast()"&gt;DEL&lt;/button&gt;
+            &lt;button onclick="appendNumber('7')"&gt;7&lt;/button&gt;
+            &lt;button onclick="appendNumber('8')"&gt;8&lt;/button&gt;
+            &lt;button onclick="appendNumber('9')"&gt;9&lt;/button&gt;
+            &lt;button onclick="appendOperator('-')"&gt;-&lt;/button&gt;
+            &lt;button onclick="appendNumber('4')"&gt;4&lt;/button&gt;
+            &lt;button onclick="appendNumber('5')"&gt;5&lt;/button&gt;
+            &lt;button onclick="appendNumber('6')"&gt;6&lt;/button&gt;
+            &lt;button onclick="appendOperator('+')"&gt;+&lt;/button&gt;
+            &lt;button onclick="appendNumber('1')"&gt;1&lt;/button&gt;
+            &lt;button onclick="appendNumber('2')"&gt;2&lt;/button&gt;
+            &lt;button onclick="appendNumber('3')"&gt;3&lt;/button&gt;
+            &lt;button onclick="calculate()"&gt;=&lt;/button&gt;
+            &lt;button onclick="appendNumber('0')" class="zero"&gt;0&lt;/button&gt;
+            &lt;button onclick="appendNumber('.')"&gt;.&lt;/button&gt;
+            &lt;button onclick="power()"&gt;x&lt;sup&gt;y&lt;/sup&gt;&lt;/button&gt;
+            &lt;button onclick="squareRoot()"&gt;√&lt;/button&gt;
+            &lt;button onclick="square()"&gt;x&lt;sup&gt;2&lt;/sup&gt;&lt;/button&gt;
+            &lt;button onclick="remainder()"&gt;%&lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;script&gt;
+    const display = document.getElementById('display');
+
+    // Clears the display
+    function clearDisplay() {
+        display.value = '';
+    }
+
+    // Deletes the last character in the display
+    function deleteLast() {
+        display.value = display.value.slice(0, -1);
+    }
+
+    // Appends a number to the display
+    function appendNumber(number) {
+        display.value += number;
+    }
+
+    // Appends an operator to the display
+    function appendOperator(operator) {
+        const lastChar = display.value.slice(-1);
+        if (lastChar && !isNaN(lastChar)) {
+            display.value += operator;
+        }
+    }
+
+    // Evaluates the entire expression in the display
+    function calculate() {
+        try {
+            display.value = eval(display.value.replace('^', '**'));
+        } catch (error) {
+            display.value = 'Error';
+        }
+    }
+
+    // Raises the current display value to the power of 2 (square)
+    function square() {
+        let number = parseFloat(display.value);
+        display.value = Math.pow(number, 2);
+    }
+
+    // Calculates the square root of the current display value
+    function squareRoot() {
+        let number = parseFloat(display.value);
+        display.value = Math.sqrt(number);
+    }
+
+    // Calculates the remainder (modulus) of the current expression
+    function remainder() {
+        try {
+            display.value = eval(display.value) % parseFloat(display.value);
+        } catch (error) {
+            display.value = 'Error';
+        }
+    }
+
+    // Calculates the power of the current display value to an entered exponent
+    function power() {
+        if (display.value && !isNaN(display.value.slice(-1))) {
+            display.value += '^';
+        }
+    }
+&lt;/script&gt;
+&lt;/html&gt;</pre>
+<button class="copy" onclick="copyCode('code-p6')">Copy Code</button>
+</section>
+
+<section id="p8a" class="code-panel">
+<div class="panel-head"><h2>Program 8A – PHP Visitor Counter</h2><button class="back" onclick="goHome()">← Back to Programs</button></div>
+<div class="note">This displays the original PHP program code. It is provided here for viewing and copying, not execution.</div>
+<pre id="code-p8a">&lt;?php
+$filename = "counter.txt";
+
+if (!file_exists($filename)) {
+    file_put_contents($filename, 0);
+}
+
+$visitorCount = (int) file_get_contents($filename);
+$visitorCount++;
+
+file_put_contents($filename, $visitorCount);
+?&gt;
+
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Visitor Counter&lt;/title&gt;
+
+    &lt;style&gt;
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f5f5f5;
+            margin-top: 50px;
+        }
+
+        .counter-container {
+            background: #ffffff;
+            border: 2px solid #ccc;
+            padding: 20px;
+            display: inline-block;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 { color: #333; }
+        p { font-size: 18px; color: #555; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="counter-container"&gt;
+        &lt;h1&gt;Welcome to Our Website!&lt;/h1&gt;
+        &lt;p&gt;
+            You are visitor number:
+            &lt;strong&gt;&lt;?php echo $visitorCount; ?&gt;&lt;/strong&gt;
+        &lt;/p&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+<button class="copy" onclick="copyCode('code-p8a')">Copy Code</button>
+</section>
+
+<section id="p8b" class="code-panel">
+<div class="panel-head"><h2>Program 8B – Student Records Using Selection Sort</h2><button class="back" onclick="goHome()">← Back to Programs</button></div>
+<div class="note">This displays the original PHP and HTML code. The database connection and sorting code are shown as supplied.</div>
+<pre id="code-p8b">&lt;?php
+// db_config.php
+$host = 'localhost';
+$dbname = 'student_db';
+$username = 'root';
+$password = '';
+
+// Establish connection using MySQLi
+$conn = new mysqli($host, $username, $password, $dbname);
+
+// Check connection
+if ($conn-&gt;connect_error) {
+    die("Database connection failed: " . $conn-&gt;connect_error);
+}
+
+// Fetch records from the database
+$sql = "SELECT * FROM students";
+$result = $conn-&gt;query($sql);
+
+// Store records in an array
+$students = [];
+if ($result-&gt;num_rows &gt; 0) {
+    while ($row = $result-&gt;fetch_assoc()) {
+        $students[] = $row;
+    }
+}
+
+// Selection sort implementation
+function selectionSort(&amp;$array, $key) {
+    $n = count($array);
+
+    for ($i = 0; $i &lt; $n - 1; $i++) {
+        $minIndex = $i;
+
+        for ($j = $i + 1; $j &lt; $n; $j++) {
+            if ($array[$j][$key] &lt; $array[$minIndex][$key]) {
+                $minIndex = $j;
+            }
+        }
+
+        if ($minIndex != $i) {
+            $temp = $array[$i];
+            $array[$i] = $array[$minIndex];
+            $array[$minIndex] = $temp;
+        }
+    }
+}
+
+// Sort records by marks
+selectionSort($students, 'marks');
+?&gt;
+
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Sorted Student Records&lt;/title&gt;
+
+    &lt;style&gt;
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 20px;
+        }
+
+        table {
+            width: 60%;
+            margin: 0 auto;
+            border-collapse: collapse;
+            background: #ffffff;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f4b400;
+            color: white;
+        }
+
+        tr:hover { background-color: #f1f1f1; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1 style="text-align: center;"&gt;
+        Student Records (Sorted by Marks)
+    &lt;/h1&gt;
+
+    &lt;table&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th&gt;ID&lt;/th&gt;
+                &lt;th&gt;Name&lt;/th&gt;
+                &lt;th&gt;Marks&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+
+        &lt;tbody&gt;
+            &lt;?php foreach ($students as $student): ?&gt;
+                &lt;tr&gt;
+                    &lt;td&gt;&lt;?php echo htmlspecialchars($student['id']); ?&gt;&lt;/td&gt;
+                    &lt;td&gt;&lt;?php echo htmlspecialchars($student['name']); ?&gt;&lt;/td&gt;
+                    &lt;td&gt;&lt;?php echo htmlspecialchars($student['marks']); ?&gt;&lt;/td&gt;
+                &lt;/tr&gt;
+            &lt;?php endforeach; ?&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+<button class="copy" onclick="copyCode('code-p8b')">Copy Code</button>
+</section>
+
+<section id="p9" class="code-panel">
+<div class="panel-head"><h2>Program 9 – jQuery</h2><button class="back" onclick="goHome()">← Back to Programs</button></div>
+<pre id="code-p9">&lt;!-- 9. Develop jQuery script (with HTML/CSS) for:
+a. Appends the content at the end of the existing paragraph and list.
+b. Change the state of the element with CSS style using animate() method.
+c. Change the color of any div that is animated. --&gt;
+
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;jQuery Task&lt;/title&gt;
+    &lt;script src="https://code.jquery.com/jquery-3.6.0.min.js"&gt;&lt;/script&gt;
+
+    &lt;style&gt;
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #fff;
+            border: 1px solid #ddd;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        p, ul { margin: 10px 0; }
+
+        button {
+            margin: 10px 5px;
+            padding: 8px 15px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        button:hover { background-color: #0056b3; }
+
+        .box {
+            width: 100px;
+            height: 100px;
+            margin: 20px auto;
+            background-color: #f4b400;
+            position: relative;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+    &lt;div class="container"&gt;
+        &lt;h1&gt;jQuery Demo&lt;/h1&gt;
+        &lt;p&gt;This is an existing paragraph.&lt;/p&gt;
+
+        &lt;ul&gt;
+            &lt;li&gt;First item&lt;/li&gt;
+            &lt;li&gt;Second item&lt;/li&gt;
+        &lt;/ul&gt;
+
+        &lt;button id="append-btn"&gt;Append Content&lt;/button&gt;
+        &lt;button id="animate-btn"&gt;Animate Box&lt;/button&gt;
+        &lt;button id="change-color-btn"&gt;Change Box Color&lt;/button&gt;
+
+        &lt;div class="box"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;script&gt;
+        $(document).ready(function () {
+
+            // a. Append content to paragraph and list
+            $('#append-btn').click(function () {
+                $('p').append(' This is appended content.');
+                $('ul').append('&lt;li&gt;New appended item&lt;/li&gt;');
+            });
+
+            // b. Animate the box element
+            $('#animate-btn').click(function () {
+                $('.box').animate({
+                    width: '200px',
+                    height: '200px',
+                    left: '50px'
+                }, 1000, function () {
+
+                    // Animation complete
+                    alert('Animation complete!');
+
+                });
+            });
+
+            // c. Change color of the animated box
+            $('#change-color-btn').click(function () {
+                $('.box').css('background-color', '#28a745');
+            });
+
+        });
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+<button class="copy" onclick="copyCode('code-p9')">Copy Code</button>
+</section>
+</main>
+<footer>Web Programming Lab – Programs 6, 8A, 8B and 9</footer>
+<script>
+function showProgram(id){
+ document.getElementById('home').style.display='none';
+ document.querySelectorAll('.code-panel').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function goHome(){
+ document.querySelectorAll('.code-panel').forEach(p=>p.classList.remove('active'));
+ document.getElementById('home').style.display='block';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function copyCode(id){
+ const pre=document.getElementById(id);
+ // Decode HTML entities so the copied content is the actual source code.
+ const text=pre.textContent.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
+ navigator.clipboard.writeText(text).then(()=>alert('Code copied!')).catch(()=>alert('Please select and copy the code manually.'));
+}
+</script>
+</body>
+</html>
